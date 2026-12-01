@@ -193,7 +193,9 @@ function Tabs({ sections, current }: { sections: Section[]; current: SectionId }
                 {section.label}
               </Link>
             ) : (
-              <a href={section.href}>{section.label}</a>
+              <a href={section.href} target="_blank" rel="noopener noreferrer">
+                {section.label}
+              </a>
             )}
           </React.Fragment>
         ))}
