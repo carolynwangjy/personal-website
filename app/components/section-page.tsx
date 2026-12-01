@@ -163,7 +163,8 @@ function GroupedEntries({ groups }: { groups: Group[] }) {
 }
 
 const CONTENT: Record<SectionId, React.ReactNode> = {
-  fiction: <PostList collection="fiction" />,
+  // the fiction tab links off-site, so this section never renders here
+  fiction: null,
   blog: <PostList collection="blog" />,
   teaching: <TeachingList />,
   courses: <CourseList />,
@@ -182,14 +183,18 @@ function Tabs({ sections, current }: { sections: Section[]; current: SectionId }
                 |
               </span>
             )}
-            <Link
-              href={section.href}
-              scroll={false}
-              onClick={rememberScroll}
-              aria-current={section.id === current ? 'page' : undefined}
-            >
-              {section.label}
-            </Link>
+            {section.href.startsWith('/') ? (
+              <Link
+                href={section.href}
+                scroll={false}
+                onClick={rememberScroll}
+                aria-current={section.id === current ? 'page' : undefined}
+              >
+                {section.label}
+              </Link>
+            ) : (
+              <a href={section.href}>{section.label}</a>
+            )}
           </React.Fragment>
         ))}
       </nav>

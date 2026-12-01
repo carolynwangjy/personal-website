@@ -2,17 +2,20 @@ import fs from 'fs'
 import path from 'path'
 import { parseFrontmatter } from './frontmatter'
 
-export const SECTION_IDS = ['fiction', 'blog', 'teaching', 'experience', 'courses', 'hobbies'] as const
+export const SECTION_IDS = ['blog', 'teaching', 'experience', 'courses', 'hobbies', 'fiction'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
 
-/** each section is its own page; the root shows fiction too, as the front page */
+export const FICTION_SITE = 'https://fiction.carolynwang.me'
+
+/** each section is its own page; the root shows blog too, as the front page.
+ * fiction is the exception: its tab goes to the separate fiction site */
 export const SECTION_HREFS: Record<SectionId, string> = {
-  fiction: '/fiction',
   blog: '/blog',
   teaching: '/teaching',
   experience: '/experience',
   courses: '/courses',
   hobbies: '/hobbies',
+  fiction: FICTION_SITE,
 }
 
 export type Section = {
